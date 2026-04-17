@@ -1,0 +1,30 @@
+[app]
+name = "pratice-test"
+debug = true
+
+[server]
+port = "3000"
+
+[jwt]
+secret = "c3VwZXJfcmFoYXNpYV9kYW5fcGFuamFuZ19zZWthbGlfMTIzIQ=="
+expiration = "1h"
+
+[database]
+driver = "mysql"
+host = "127.0.0.1"
+port = "8889"
+username = "root"
+password = "root"
+name = "product_db"
+
+[redis]
+host = "127.0.0.1"
+port = "6379"
+password = ""
+db = 0
+
+[redis_cache_time]
+product_detail = "5m"
+product_list = "2m"
+type_detail = "1h"
+type_list = "30m"

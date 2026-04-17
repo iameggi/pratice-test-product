@@ -1,0 +1,179 @@
+@BASE_URL = http://localhost:3000
+
+@TOKEN = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJyb2xlIjoidXNlciIsImV4cCI6MTc3MzI3ODQ3NywiaWF0IjoxNzczMTkyMDc3fQ.1qWfFk124oK35Z4USmXWAEW1yN9FvEZh4166THopyrQ
+
+
+
+### Register!!!
+
+### REGISTER USER
+POST {{BASE_URL}}/api/v1/authx/register
+Content-Type: application/json
+
+{
+      "name": "eggi",
+      "email": "eggi@mail.com",
+      "password": "mypwd123"
+}
+
+
+
+
+### LOGIN USER
+POST {{BASE_URL}}/api/v1/authx/login
+Content-Type: application/json
+
+{
+      "email": "eggi@mail.com",
+      "password": "mypwd123"
+}
+
+
+
+
+######################################################################################################
+############################################ PRODUCT  ################################################
+######################################################################################################
+
+### Create Product
+
+POST {{BASE_URL}}/api/v1/products
+Content-Type: application/json
+
+{
+      "sku":"sry-rks-se",
+      "name":"Rokok super",
+      "description":"Rokok membuat paruparu smile",
+      "stock":25,
+      "unit":"kotak",
+      "price":30000,
+      "type_product":"6"
+
+}
+
+
+### Read by ID
+
+
+GET {{BASE_URL}}/api/v1/products/7
+Accept: application/json
+
+### Read All Product
+
+GET {{BASE_URL}}/api/v1/products
+Accept: application/json
+
+
+
+### Read all with Paging
+GET {{BASE_URL}}/api/v1/products?page=2&limit=1
+Accept: application/json
+
+
+### Read all filter with name
+GET {{BASE_URL}}/api/v1/products?name=sapi&page=1&limit=2
+Accept: application/json
+
+
+### Read filter with product type id 
+GET {{BASE_URL}}/api/v1/products?type_id=6
+Accept: application/json
+
+
+### Read filter with product type id and name
+GET {{BASE_URL}}/api/v1/products?type_id=4&name=sapi&page=1&limit=10
+Accept: application/json
+
+
+### Sort by price Lower to High
+GET {{BASE_URL}}/api/v1/products?sort_by=price&sort_order=asc
+Accept: application/json
+
+
+### Sort by price High To lower
+GET {{BASE_URL}}/api/v1/products?sort_by=price&sort_order=desc
+Accept: application/json
+
+
+### Sort by name A-Z
+GET {{BASE_URL}}/api/v1/products?sort_by=price&sort_order=asc
+Accept: application/json
+
+### Sort by name Z-A
+GET {{BASE_URL}}/api/v1/products?sort_by=price&sort_order=desc
+Accept: application/json
+
+
+### Sort by date (created by) new to old
+GET {{BASE_URL}}/api/v1/products?sort_by=date&sort_order=desc
+Accept: application/json
+
+
+### Sort by date (created by) old to new
+GET {{BASE_URL}}/api/v1/products?sort_by=date&sort_order=asc
+Accept: application/json
+
+
+### Update Product data
+
+PUT {{BASE_URL}}/api/v1/products/7
+Content-Type: application/json
+
+{
+      "sku":"updated",
+      "name":"Rokok update",
+      "description":"Update",
+      "stock":25,
+      "unit":"pack",
+      "price":205000,
+      "type_product":4
+
+}
+
+
+### Delete
+DELETE {{BASE_URL}}/api/v1/products/7
+
+
+
+
+
+######################################################################################################
+######################################## PRODUCT TYPE ################################################
+######################################################################################################
+
+
+### Create type Product
+
+POST {{BASE_URL}}/api/v1/type-products
+Content-Type: application/json
+
+{
+      "name":"Protein2",
+      "description":"Protein segar"
+}
+
+### Read  type product by id
+GET {{BASE_URL}}/api/v1/type-products/5
+
+
+### Read All type product
+GET {{BASE_URL}}/api/v1/type-products
+
+
+### Read all type product
+GET {{BASE_URL}}/api/v1/type-products?page=1&limit=10
+
+
+### Update type product by id
+
+PUT {{BASE_URL}}/api/v1/type-products/6
+Content-Type: application/json
+
+{
+      "name":"Tembakau",
+      "description":"Kategori tembakau SEGAR"
+}
+
+### Delete product type by id
+DELETE {{BASE_URL}}/api/v1/type-products/5

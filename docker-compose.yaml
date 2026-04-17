@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis_cache
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+        
+  backend:
+    build: .
+    container_name: backend
+    ports:
+      - "3000:3000"
+    restart: always
+    environment:
+      - MYAPP_DATABASE_HOST=database
+      - MYAPP_DATABASE_PORT=3306
+      - MYAPP_DATABASE_USERNAME=root
+      - MYAPP_DATABASE_PASSWORD=root
+      - MYAPP_DATABASE_NAME=product_db
+      - MYAPP_REDIS_HOST=redis
+      - MYAPP_REDIS_PORT=6379
+      - MYAPP_REDIS_PASSWORD=
+      - MYAPP_JWT_SECRET=c3VwZXJfcmFoYXNpYV9kYW5fcGFuamFuZ19zZWthbGlfMTIzIQ==
+      - MYAPP_JWT_EXPIRATION=1h
+    depends_on:
+      database:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  database:
+    image: mysql:8.0
+    container_name: database
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: product_db
+    ports:
+      - "8889:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  migrate:
+    image: migrate/migrate
+    container_name: migrator
+    volumes:
+      - ./db/migrations:/migrations
+    command:
+      - -path=/migrations
+      - -database=mysql://root:root@tcp(database:3306)/product_db
+      - up
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
