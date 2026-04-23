@@ -16,6 +16,7 @@ port = "8889"
 username = "root"
 password = "root"
 name = "product_db"
+timezome = "Asia%2FJakarta"
 
 [redis]
 host = "127.0.0.1"

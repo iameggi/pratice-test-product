@@ -21,5 +21,7 @@ func (h *Router) RegisterRoutes() {
 		app.GET("/type-products/:id", h.getOneTypeProductHandler(h.ReadOneTypeProductInport))
 		app.PUT("/type-products/:id", h.updateTypeProductHandler(h.UpdateTypeProductInport))
 		app.DELETE("/type-products/:id", h.deleteTypeProductHandler(h.DeleteTypeProductInport))
+
+		app.POST("/attendances", h.createAttendanceHandler(h.AttendanceDataCreateInport))
 	}
 }

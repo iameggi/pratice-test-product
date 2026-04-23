@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"pratice-test/usecase/attendancedatacreate"
 	"pratice-test/usecase/authlogin"
 	"pratice-test/usecase/authregistration"
 	"pratice-test/usecase/productdatacreate"
@@ -34,4 +35,6 @@ type Router struct {
 	ReadOneTypeProductInport typeproductdatareadone.Inport
 	UpdateTypeProductInport  typeproductdataupdate.Inport
 	DeleteTypeProductInport  typeproductdatadelete.Inport
+
+	AttendanceDataCreateInport attendancedatacreate.Inport
 }

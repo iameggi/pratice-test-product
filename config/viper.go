@@ -60,13 +60,14 @@ func (v *viperConfig) GetDatabaseDSN() string {
 	dbHost := v.GetString("database.host")
 	dbPort := v.GetString("database.port")
 	dbName := v.GetString("database.name")
+	dbTimezone := v.GetString("database.timezone")
 
 	if dbHost == "" {
 		dbHost = "127.0.0.1"
 		dbPort = "3306"
 	}
 
-	return dbUser + ":" + dbPass + "@tcp(" + dbHost + ":" + dbPort + ")/" + dbName + "?parseTime=true&clientFoundRows=true"
+	return dbUser + ":" + dbPass + "@tcp(" + dbHost + ":" + dbPort + ")/" + dbName + "?parseTime=true&clientFoundRows=true&loc=" + dbTimezone
 }
 
 func (v *viperConfig) GetRedisAddr() string {

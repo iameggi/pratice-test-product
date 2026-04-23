@@ -5,6 +5,7 @@ import (
 	"pratice-test/domain/gateway"
 	"time"
 
+	"pratice-test/usecase/attendancedatacreate"
 	"pratice-test/usecase/authlogin"
 	"pratice-test/usecase/authregistration"
 	"pratice-test/usecase/productdatacreate"
@@ -69,6 +70,8 @@ var UsecaseSet = wire.NewSet(
 	typeproductdatareadone.NewUsecase,
 	typeproductdataupdate.NewUsecase,
 	typeproductdatadelete.NewUsecase,
+
+	attendancedatacreate.NewUsecase,
 )
 
 var GatewayBindingSet = wire.NewSet(
@@ -88,4 +91,6 @@ var GatewayBindingSet = wire.NewSet(
 	wire.Bind(new(typeproductdatareadone.Outport), new(*gateway.Gateway)),
 	wire.Bind(new(typeproductdataupdate.Outport), new(*gateway.Gateway)),
 	wire.Bind(new(typeproductdatadelete.Outport), new(*gateway.Gateway)),
+
+	wire.Bind(new(attendancedatacreate.Outport), new(*gateway.Gateway)),
 )

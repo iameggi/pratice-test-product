@@ -95,6 +95,14 @@ func ResponseCreated(c *gin.Context, data any) {
 	})
 }
 
+func ResponseCreatedWithMessage(c *gin.Context, message string, data any) {
+	c.JSON(http.StatusCreated, APIResponse{
+		Status:  http.StatusCreated,
+		Message: message,
+		Data:    data,
+	})
+}
+
 func ResponseOKWithMessage(c *gin.Context, message string, data any) {
 	c.JSON(http.StatusOK, APIResponse{
 		Status:  http.StatusOK,
