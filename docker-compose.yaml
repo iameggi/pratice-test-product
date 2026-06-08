@@ -11,7 +11,24 @@ services:
       interval: 5s
       timeout: 3s
       retries: 5
-        
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+
   backend:
     build: .
     container_name: backend
@@ -29,11 +46,14 @@ services:
       - MYAPP_REDIS_PASSWORD=
       - MYAPP_JWT_SECRET=c3VwZXJfcmFoYXNpYV9kYW5fcGFuamFuZ19zZWthbGlfMTIzIQ==
       - MYAPP_JWT_EXPIRATION=1h
+      - MYAPP_ELASTICSEARCH_URL=http://elasticsearch:9200
     depends_on:
       database:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
+      elasticsearch:
+        condition: service_healthy
 
   database:
     image: mysql:8.0
@@ -65,3 +85,4 @@ services:
 
 volumes:
   mysql_data:
+  es_data:

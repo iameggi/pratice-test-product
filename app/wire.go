@@ -20,6 +20,7 @@ func InitializeApp(router *gin.Engine) *App {
 
 		GatewayBindingSet,
 		UsecaseSet,
+		MQConsumerSet,
 
 		wire.Struct(new(handler.Router), "*"),
 		wire.Struct(new(App), "*"),

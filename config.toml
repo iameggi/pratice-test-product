@@ -28,3 +28,21 @@ product_detail = "5m"
 product_list = "2m"
 type_detail = "1h"
 type_list = "30m"
+
+[elasticsearch]
+url             = "http://127.0.0.1:9200"
+index           = "products"
+min_term_freq   = 1
+min_doc_freq    = 1
+max_query_terms = 12
+
+[rabbitmq]
+url                     = "amqp://guest:guest@localhost:5672/"
+exchange                = "product_events"
+exchange_dlx            = "product_events.dlx"
+queue_elastic           = "product.sync.elasticsearch"
+queue_dlq               = "product.sync.elasticsearch.dlq"
+prefetch_count          = 10
+reconnect_delay         = "3s"
+publish_confirm_timeout = "5s"
+max_retries             = 3

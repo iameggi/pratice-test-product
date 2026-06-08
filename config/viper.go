@@ -23,6 +23,22 @@ type Config interface {
 	GetRedisAddr() string
 	GetRedisPassword() string
 
+	GetElasticsearchURL() string
+	GetElasticsearchIndex() string
+	GetESMinTermFreq() int
+	GetESMinDocFreq() int
+	GetESMaxQueryTerms() int
+
+	GetRabbitMQURL() string
+	GetRabbitMQExchange() string
+	GetRabbitMQExchangeDLX() string
+	GetRabbitMQQueueElastic() string
+	GetRabbitMQQueueDLQ() string
+	GetRabbitMQPrefetchCount() int
+	GetRabbitMQReconnectDelay() time.Duration
+	GetRabbitMQPublishConfirmTimeout() time.Duration
+	GetRabbitMQMaxRetries() int
+
 	GetProductDetailCacheTTL() time.Duration
 	GetProductListCacheTTL() time.Duration
 	GetTypeDetailCacheTTL() time.Duration
@@ -77,6 +93,105 @@ func (v *viperConfig) GetRedisAddr() string {
 
 func (v *viperConfig) GetRedisPassword() string {
 	return v.GetString("redis.password")
+}
+
+func (v *viperConfig) GetElasticsearchURL() string {
+	url := v.GetString("elasticsearch.url")
+	if url == "" {
+		return "http://127.0.0.1:9200"
+	}
+	return url
+}
+
+func (v *viperConfig) GetElasticsearchIndex() string {
+	idx := v.GetString("elasticsearch.index")
+	if idx == "" {
+		return "products"
+	}
+	return idx
+}
+
+func (v *viperConfig) GetESMinTermFreq() int {
+	if n := v.GetInt("elasticsearch.min_term_freq"); n > 0 {
+		return n
+	}
+	return 1
+}
+
+func (v *viperConfig) GetESMinDocFreq() int {
+	if n := v.GetInt("elasticsearch.min_doc_freq"); n > 0 {
+		return n
+	}
+	return 1
+}
+
+func (v *viperConfig) GetESMaxQueryTerms() int {
+	if n := v.GetInt("elasticsearch.max_query_terms"); n > 0 {
+		return n
+	}
+	return 12
+}
+
+func (v *viperConfig) GetRabbitMQURL() string {
+	return v.GetString("rabbitmq.url")
+}
+
+func (v *viperConfig) GetRabbitMQExchange() string {
+	if s := v.GetString("rabbitmq.exchange"); s != "" {
+		return s
+	}
+	return "product_events"
+}
+
+func (v *viperConfig) GetRabbitMQExchangeDLX() string {
+	if s := v.GetString("rabbitmq.exchange_dlx"); s != "" {
+		return s
+	}
+	return "product_events.dlx"
+}
+
+func (v *viperConfig) GetRabbitMQQueueElastic() string {
+	if s := v.GetString("rabbitmq.queue_elastic"); s != "" {
+		return s
+	}
+	return "product.sync.elasticsearch"
+}
+
+func (v *viperConfig) GetRabbitMQQueueDLQ() string {
+	if s := v.GetString("rabbitmq.queue_dlq"); s != "" {
+		return s
+	}
+	return "product.sync.elasticsearch.dlq"
+}
+
+func (v *viperConfig) GetRabbitMQPrefetchCount() int {
+	if n := v.GetInt("rabbitmq.prefetch_count"); n > 0 {
+		return n
+	}
+	return 10
+}
+
+func (v *viperConfig) GetRabbitMQReconnectDelay() time.Duration {
+	raw := v.GetString("rabbitmq.reconnect_delay")
+	if d, err := time.ParseDuration(raw); err == nil {
+		return d
+	}
+	return 3 * time.Second
+}
+
+func (v *viperConfig) GetRabbitMQPublishConfirmTimeout() time.Duration {
+	raw := v.GetString("rabbitmq.publish_confirm_timeout")
+	if d, err := time.ParseDuration(raw); err == nil {
+		return d
+	}
+	return 5 * time.Second
+}
+
+func (v *viperConfig) GetRabbitMQMaxRetries() int {
+	if n := v.GetInt("rabbitmq.max_retries"); n > 0 {
+		return n
+	}
+	return 3
 }
 
 func (v *viperConfig) GetJWTSecret() string {

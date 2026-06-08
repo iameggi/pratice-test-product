@@ -1,9 +1,13 @@
 package app
 
 import (
+	"context"
 	"log"
+	"os/signal"
 	"pratice-test/config"
 	"pratice-test/controller/handler"
+	"pratice-test/rabbitmq"
+	"syscall"
 
 	"github.com/gin-gonic/gin"
 )
@@ -14,9 +18,10 @@ type AppContract interface {
 }
 
 type App struct {
-	Router  *gin.Engine
-	Config  config.Config
-	Handler *handler.Router
+	Router   *gin.Engine
+	Config   config.Config
+	Handler  *handler.Router
+	Consumer *rabbitmq.Consumer // nil when RabbitMQ is not configured
 }
 
 func Run(app AppContract) {
@@ -31,6 +36,14 @@ func (a *App) RegisterRoutes() {
 func (a *App) Run() {
 	port := a.Config.GetServerPort()
 
-	log.Printf("server Run at >> %s", port)
+	// Tie consumer lifetime to OS signals for graceful shutdown.
+	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer cancel()
+
+	if a.Consumer != nil {
+		go a.Consumer.Start(ctx)
+	}
+
+	log.Printf("[Server] Listening on port %s", port)
 	a.Router.Run(":" + port)
 }

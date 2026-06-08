@@ -8,6 +8,7 @@ import (
 	"pratice-test/usecase/productdataread"
 	"pratice-test/usecase/productdatareadone"
 	"pratice-test/usecase/productdataupdate"
+	"pratice-test/usecase/productrecommendation"
 	"pratice-test/usecase/typeproductdatacreate"
 	"pratice-test/usecase/typeproductdatadelete"
 	"pratice-test/usecase/typeproductdataread"
@@ -23,11 +24,12 @@ type Router struct {
 	AuthLoginInport        authlogin.Inport
 	AuthRegistrationInport authregistration.Inport
 
-	CreateProductInport  productdatacreate.Inport
-	ReadOneProductInport productdatareadone.Inport
-	ReadAllProductInport productdataread.Inport
-	UpdateProductInport  productdataupdate.Inport
-	DeleteProductInport  productdatadelete.Inport
+	CreateProductInport         productdatacreate.Inport
+	ReadOneProductInport        productdatareadone.Inport
+	ReadAllProductInport        productdataread.Inport
+	UpdateProductInport         productdataupdate.Inport
+	DeleteProductInport         productdatadelete.Inport
+	ProductRecommendationInport productrecommendation.Inport
 
 	CreateTypeProductInport  typeproductdatacreate.Inport
 	ReadAllTypeProductInport typeproductdataread.Inport
